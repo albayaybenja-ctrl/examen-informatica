@@ -1,8 +1,6 @@
 from funciones import *
 
-# ======================================
 # DICCIONARIOS INICIALES
-# ======================================
 
 planes = {
     "F001": ["Plan Básico", "mensual", 1, False, False, "libre"],
@@ -22,10 +20,7 @@ inscripciones = {
     "F006": [18990, 15]
 }
 
-# ======================================
 # MENÚ PRINCIPAL
-# ======================================
-
 while True:
 
     print("\n========== MENÚ PRINCIPAL ==========")
@@ -39,19 +34,11 @@ while True:
 
     opcion = leer_opcion()
 
-    # ======================================
-    # OPCIÓN 1
-    # ======================================
-
     if opcion == 1:
 
         tipo = input("Ingrese tipo de plan: ")
 
         cupos_tipo(tipo, planes, inscripciones)
-
-    # ======================================
-    # OPCIÓN 2
-    # ======================================
 
     elif opcion == 2:
 
@@ -79,10 +66,6 @@ while True:
             planes,
             inscripciones
         )
-
-    # ======================================
-    # OPCIÓN 3
-    # ======================================
 
     elif opcion == 3:
 
@@ -122,46 +105,34 @@ while True:
                 "¿Desea actualizar otro precio (s/n)? "
             ).lower()
 
-          # ======================================
-    # OPCIÓN 4
-    # ======================================
-
     elif opcion == 4:
 
         codigo = input("Ingrese código del plan: ")
         nombre = input("Ingrese nombre del plan: ")
         tipo = input("Ingrese tipo (mensual/trimestral/anual): ").lower()
 
-        # Duración
         try:
             duracion = int(input("Ingrese duración en meses: "))
         except:
             print("La duración debe ser un número entero.")
             continue
 
-        # Piscina
         acceso = input("¿Incluye acceso a piscina? (s/n): ").lower()
 
-        # Clases
         clases = input("¿Incluye clases grupales? (s/n): ").lower()
 
         horario = input("Ingrese horario: ")
 
-        # Precio
         try:
             precio = int(input("Ingrese precio: "))
         except:
             print("El precio debe ser un número entero.")
             continue
-
-        # Cupos
         try:
             cupos = int(input("Ingrese cupos disponibles: "))
         except:
             print("Los cupos deben ser un número entero.")
             continue
-
-        # Validaciones
 
         if not validar_codigo(codigo, planes):
             print("Código inválido o ya existe.")
@@ -214,11 +185,6 @@ while True:
             else:
                 print("El código ya existe")
 
-
-    # ======================================
-    # OPCIÓN 5
-    # ======================================
-
     elif opcion == 5:
 
         codigo = input("Ingrese código del plan que desea eliminar: ")
@@ -233,12 +199,7 @@ while True:
             print("Plan eliminado")
         else:
             print("El código no existe")
-
-
-    # ======================================
-    # OPCIÓN 6
-    # ======================================
-
+            
     elif opcion == 6:
 
         print("Programa finalizado.")
