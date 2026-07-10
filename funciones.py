@@ -1,10 +1,6 @@
-# ==========================================
 # FUNCIONES DEL SISTEMA FITPASS
-# ==========================================
 
-# ------------------------------------------
 # Leer opción del menú
-# ------------------------------------------
 
 def leer_opcion():
 
@@ -22,11 +18,6 @@ def leer_opcion():
         except:
             print("Debe seleccionar una opción válida")
 
-
-# ------------------------------------------
-# Opción 1
-# Cupos por tipo de plan
-# ------------------------------------------
 
 def cupos_tipo(tipo, planes, inscripciones):
 
@@ -46,11 +37,6 @@ def cupos_tipo(tipo, planes, inscripciones):
 
     print("El total de cupos disponibles es:", total)
 
-
-# ------------------------------------------
-# Opción 2
-# Buscar por rango de precios
-# ------------------------------------------
 
 def busqueda_precio(p_min, p_max, planes, inscripciones):
 
@@ -84,10 +70,6 @@ def busqueda_precio(p_min, p_max, planes, inscripciones):
         print(lista)
 
 
-# ------------------------------------------
-# Buscar código
-# ------------------------------------------
-
 def buscar_codigo(codigo, inscripciones):
 
     codigo = codigo.upper()
@@ -100,10 +82,6 @@ def buscar_codigo(codigo, inscripciones):
 
     return False
 
-
-# ------------------------------------------
-# Actualizar precio
-# ------------------------------------------
 
 def actualizar_precio(codigo, nuevo_precio, inscripciones):
 
@@ -121,14 +99,6 @@ def actualizar_precio(codigo, nuevo_precio, inscripciones):
 
     return False
 
-
-# ==========================================
-# VALIDACIONES
-# Cada campo tiene su propia función
-# ==========================================
-
-
-# Validar código
 def validar_codigo(codigo, planes):
 
     if codigo.strip() == "":
@@ -141,8 +111,6 @@ def validar_codigo(codigo, planes):
 
     return True
 
-
-# Validar nombre
 def validar_nombre(nombre):
 
     if nombre.strip() == "":
@@ -151,7 +119,6 @@ def validar_nombre(nombre):
     return True
 
 
-# Validar tipo
 def validar_tipo(tipo):
 
     tipo = tipo.lower()
@@ -168,8 +135,6 @@ def validar_tipo(tipo):
     else:
         return False
 
-
-# Validar duración
 def validar_duracion(duracion):
 
     if duracion > 0:
@@ -177,8 +142,6 @@ def validar_duracion(duracion):
 
     return False
 
-
-# Validar acceso a piscina
 def validar_acceso_piscina(valor):
 
     valor = valor.lower()
@@ -192,8 +155,6 @@ def validar_acceso_piscina(valor):
     else:
         return False
 
-
-# Validar clases grupales
 def validar_incluye_clases(valor):
 
     valor = valor.lower()
@@ -207,11 +168,6 @@ def validar_incluye_clases(valor):
     else:
         return False
 
-  # ==========================================
-# VALIDACIONES (Continuación)
-# ==========================================
-
-# Validar horario
 def validar_horario(horario):
 
     if horario.strip() == "":
@@ -220,7 +176,6 @@ def validar_horario(horario):
     return True
 
 
-# Validar precio
 def validar_precio(precio):
 
     if precio > 0:
@@ -228,19 +183,12 @@ def validar_precio(precio):
 
     return False
 
-
-# Validar cupos
 def validar_cupos(cupos):
 
     if cupos >= 0:
         return True
 
     return False
-
-
-# ==========================================
-# CONVERTIR RESPUESTAS s/n A BOOLEAN
-# ==========================================
 
 def convertir_piscina(valor):
 
@@ -257,11 +205,6 @@ def convertir_clases(valor):
     else:
         return False
 
-
-# ==========================================
-# OPCIÓN 4
-# Agregar plan
-# ==========================================
 
 def agregar_plan(codigo, nombre, tipo, duracion,
                  acceso_piscina, incluye_clases,
@@ -290,12 +233,6 @@ def agregar_plan(codigo, nombre, tipo, duracion,
 
     return True
 
-
-# ==========================================
-# OPCIÓN 5
-# Eliminar plan
-# ==========================================
-
 def eliminar_plan(codigo, planes, inscripciones):
 
     codigo = codigo.upper()
@@ -313,10 +250,8 @@ def eliminar_plan(codigo, planes, inscripciones):
 
     return False
 
-
-# ==========================================
 # MOSTRAR PLANES (Opcional para probar)
-# ==========================================
+
 
 def mostrar_planes(planes, inscripciones):
 
